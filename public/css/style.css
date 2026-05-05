@@ -1,0 +1,113 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f5f5f5; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* Login */
+.login-container {
+  max-width: 400px; margin: 100px auto; padding: 30px;
+  background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.login-container h1 { text-align: center; margin-bottom: 20px; }
+.login-container input {
+  width: 100%; padding: 10px; margin-bottom: 10px;
+  border: 1px solid #ccc; border-radius: 5px;
+}
+.login-container button {
+  width: 100%; padding: 10px; background: #2c3e50; color: white;
+  border: none; border-radius: 5px; cursor: pointer;
+}
+.error { color: red; margin-top: 10px; }
+
+/* Topbar */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #2c3e50; color: white; padding: 10px 20px;
+}
+.topbar button {
+  background: transparent; color: white; border: none;
+  padding: 8px 15px; margin-left: 10px; border-radius: 4px; cursor: pointer;
+}
+.topbar button.active-tab { background: #1abc9c; }
+
+/* Content sheets */
+.content-sheet { display: none; padding: 20px; }
+.content-sheet.active-sheet { display: block; }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px; margin-top: 20px;
+}
+.stat-card {
+  background: white; padding: 20px; border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;
+}
+.stat-card span { display: block; font-size: 2em; font-weight: bold; color: #1abc9c; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background: #f0f0f0; }
+.btn-primary { margin-bottom: 10px; padding: 8px 16px; background: #1abc9c; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.action-btn { padding: 5px 10px; margin-right: 5px; border: none; border-radius: 3px; cursor: pointer; }
+.edit-btn { background: #f39c12; color: white; }
+.delete-btn { background: #e74c3c; color: white; }
+.toggle-btn { background: #3498db; color: white; }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background: rgba(0,0,0,0.5); }
+.modal-content { background: white; margin: 10% auto; padding: 20px; border-radius: 8px; width: 90%; max-width: 400px; position: relative; }
+.close { position: absolute; top: 10px; right: 20px; font-size: 28px; cursor: pointer; }
+.modal input, .modal select { width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; }
+.modal button[type="submit"] { padding: 10px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+
+.detail-container {
+  max-width: 800px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  flex: 1;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#photo-preview {
+  margin-bottom: 10px;
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  background: #1abc9c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#btn-retour {
+  background: #3498db;
+  margin-bottom: 15px;
+}

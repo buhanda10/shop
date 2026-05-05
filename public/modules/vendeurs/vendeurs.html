@@ -1,0 +1,30 @@
+<h3>👥 Gestion des vendeurs</h3>
+<button id="btn-add-vendeur" class="btn-primary">+ Ajouter un vendeur</button>
+<table id="vendeurs-table">
+  <thead>
+    <tr><th>ID</th><th>Nom</th><th>Statut</th><th>Dernière connexion</th><th>Actions</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<!-- Modal pour ajout/modification -->
+<div id="vendeur-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3 id="modal-title">Ajouter un vendeur</h3>
+    <form id="vendeur-form">
+      <input type="hidden" id="vendeur-id">
+      <label>Nom :</label>
+      <input type="text" id="vendeur-nom" required>
+      <label>Mot de passe :</label>
+      <input type="password" id="vendeur-pass" placeholder="Laisser vide pour ne pas changer">
+      <label>Statut :</label>
+      <select id="vendeur-actif">
+        <option value="true">Actif</option>
+        <option value="false">Inactif</option>
+      </select>
+      <button type="submit">Enregistrer</button>
+      <p id="modal-error" class="error"></p>
+    </form>
+  </div>
+</div>
