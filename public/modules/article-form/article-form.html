@@ -34,6 +34,15 @@
     <option value="true">Actif</option>
     <option value="false">Inactif</option>
   </select>
+  <div class="form-group">
+    <label for="">Photo actuelle</label>
+    <div id="photo-preview-article">
+        <img src="" alt="Photo article" id="current-photo-article" style="max-width: 200px; max-height: 200px;">
+        <p id="no-photo-article" class="no-photo">Aucune photo</p>
+    </div>
+    <label for="">Changer la photo</label>
+    <input type="file" id="article-photo" accept="image/*" name="photo">
+  </div>
   <button type="submit" class="btn-primary">Enregistrer</button>
   <p id="form-error" class="error"></p>
 </form>

@@ -2,6 +2,19 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 const authMiddleware = require('../middleware/authMiddleware');
+const multer = require('multer');
+const path = require('path');
+
+const storageArticles = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'public/uploads/articles/');
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    cb(null, 'article-' + uniqueSuffix + path.extname(file.originalname));
+  }
+});
+const uploadArticle = multer({ storage: storageArticles });
 
 // Toutes ces routes sont réservées à l'admin
 router.use(authMiddleware);
@@ -43,13 +56,15 @@ router.get('/articles/:id', async (req, res) => {
 });
 
 // POST créer un article
-router.post('/articles', async (req, res) => {
+router.post('/articles', uploadArticle.single('photo'), async (req, res) => {
   const { nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock, seuil_alerte } = req.body;
   try {
+    const image_url = req.file ? `/uploads/articles/${req.file.filename}` : null;
+    
     const result = await pool.query(
-      `INSERT INTO articles (nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock, seuil_alerte)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
-      [nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock || 0, seuil_alerte || 5]
+      `INSERT INTO articles (nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock, seuil_alerte, image_url)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
+      [nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock || 0, seuil_alerte || 5, image_url]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
@@ -62,13 +77,20 @@ router.post('/articles', async (req, res) => {
 });
 
 // PUT modifier un article
-router.put('/articles/:id', async (req, res) => {
+router.put('/articles/:id', uploadArticle.single('photo'), async (req, res) => {
   const { nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock, seuil_alerte, actif } = req.body;
   try {
+    const articleExist = await pool.query('SELECT id FROM articles WHERE id = $1', [req.params.id]);
+    if (articleExist.rows.length === 0) return res.status(404).json({ message: 'Article non trouvé' });
+
+    let image_url = articleExist.rows[0].image_url;
+    if (req.file) {
+      image_url = `/uploads/articles/${req.file.filename}`;
+    }
     const result = await pool.query(
-      `UPDATE articles SET nom=$1, description=$2, categorie_id=$3, genre=$4, taille=$5, couleur=$6, prix_vente=$7, prix_achat=$8, code_barre=$9, quantite_stock=$10, seuil_alerte=$11, actif=$12
-       WHERE id=$13 RETURNING *`,
-      [nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock, seuil_alerte, actif, req.params.id]
+      `UPDATE articles SET nom=$1, description=$2, categorie_id=$3, genre=$4, taille=$5, couleur=$6, prix_vente=$7, prix_achat=$8, code_barre=$9, quantite_stock=$10, seuil_alerte=$11, actif=$12 ${req.file ? ', image_url=$13' : ''}
+       WHERE id=$14 RETURNING *`,
+      [nom, description, categorie_id, genre, taille, couleur, prix_vente, prix_achat, code_barre, quantite_stock, seuil_alerte, actif, req.file ? `/uploads/articles/${req.file.filename}` : null, req.params.id]
     );
     if (result.rows.length === 0) return res.status(404).json({ message: 'Article non trouvé' });
     res.json(result.rows[0]);

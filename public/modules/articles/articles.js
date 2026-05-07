@@ -17,7 +17,7 @@ async function loadArticles() {
       const row = document.createElement('tr');
       row.innerHTML = `
         <td>${a.id}</td>
-        <td>${a.nom}</td>
+        <td><img src="${a.image_url || ''}" alt="${a.nom}" style="width: 50px; height: 50px; object-fit: cover;"></td>
         <td>${a.categorie_nom || '-'}</td>
         <td>${a.prix_vente} FCFA</td>
         <td ${alerteClass}>${a.quantite_stock}</td>
