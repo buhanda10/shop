@@ -1,0 +1,23 @@
+<h3>📂 Catégories</h3>
+<button id="btn-add-categorie" class="btn-primary">+ Ajouter une catégorie</button>
+<table id="categories-table">
+  <thead>
+    <tr><th>ID</th><th>Nom</th><th>Actions</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<!-- Modal catégorie -->
+<div id="categorie-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3 id="categorie-modal-title">Ajouter une catégorie</h3>
+    <form id="categorie-form">
+      <input type="hidden" id="categorie-id">
+      <label>Nom</label>
+      <input type="text" id="categorie-nom" required>
+      <button type="submit" class="btn-primary">Enregistrer</button>
+      <p id="categorie-error" class="error"></p>
+    </form>
+  </div>
+</div>

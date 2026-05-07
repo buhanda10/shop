@@ -15,7 +15,10 @@ const views = {
   'articles': 'modules/articles/articles.html',
   'article-form': 'modules/article-form/article-form.html',
   'entree-stock': 'modules/entree-stock/entree-stock.html',
-  'mouvements': 'modules/mouvements/mouvements.html'
+  'mouvements': 'modules/mouvements/mouvements.html',
+  'categories': 'modules/categories/categories.html',
+  'fournisseurs': 'modules/fournisseurs/fournisseurs.html'
+
 };
 
 const navbarAdmin = document.getElementById('navbar-admin');
