@@ -8,12 +8,20 @@
 </head>
 <body>
   <div id="app">
-    <nav id="navbar" style="display: none;">
+    <nav id="navbar-admin" style="display: none;">
       <h2>👑 Admin</h2>
       <div>
         <button data-view="dashboard" class="nav-btn active-tab">Tableau de bord</button>
+        <button data-view="articles" class="nav-btn">Articles</button>
         <button data-view="vendeurs" class="nav-btn">Vendeurs</button>
-        <button id="btn-logout" class="nav-btn">Déconnexion</button>
+        <button id="btn-logout-admin" class="nav-btn">Déconnexion</button>
+      </div>
+    </nav>
+    <nav id="navbar-vendeur" style="display: none;">
+      <h2>🛍️ Boutique</h2>
+      <div>
+        <span id="vendeur-nom-nav"></span>
+        <button id="btn-logout-vendeur" class="nav-btn">Déconnexion</button>
       </div>
     </nav>
     <main id="view-container">

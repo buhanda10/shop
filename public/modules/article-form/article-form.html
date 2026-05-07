@@ -1,0 +1,39 @@
+<h3 id="form-title">Ajouter un article</h3>
+<form id="article-form">
+  <input type="hidden" id="article-id">
+  <label>Nom *</label>
+  <input type="text" id="article-nom" required>
+  <label>Description</label>
+  <textarea id="article-description" rows="3"></textarea>
+  <label>Catégorie</label>
+  <select id="article-categorie"></select>
+  <label>Genre</label>
+  <select id="article-genre">
+    <option value="">-</option>
+    <option value="homme">Homme</option>
+    <option value="femme">Femme</option>
+    <option value="enfant">Enfant</option>
+    <option value="mixte">Mixte</option>
+  </select>
+  <label>Taille</label>
+  <input type="text" id="article-taille" placeholder="ex: M, L, 42...">
+  <label>Couleur</label>
+  <input type="text" id="article-couleur">
+  <label>Prix de vente *</label>
+  <input type="number" id="article-prix-vente" step="0.01" required>
+  <label>Prix d'achat</label>
+  <input type="number" id="article-prix-achat" step="0.01">
+  <label>Code barre</label>
+  <input type="text" id="article-code-barre">
+  <label>Quantité en stock</label>
+  <input type="number" id="article-quantite" value="0">
+  <label>Seuil d'alerte</label>
+  <input type="number" id="article-seuil" value="5">
+  <label>Statut</label>
+  <select id="article-actif">
+    <option value="true">Actif</option>
+    <option value="false">Inactif</option>
+  </select>
+  <button type="submit" class="btn-primary">Enregistrer</button>
+  <p id="form-error" class="error"></p>
+</form>

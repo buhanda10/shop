@@ -5,6 +5,10 @@ function init_login() {
     const mot_de_passe = document.getElementById('login-pass').value.trim();
     const errorEl = document.getElementById('login-error');
     errorEl.textContent = '';
+    document.getElementById('go-vendeur-login').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateTo('vendeur-login');
+    });
 
     try {
       // Login via API (endpoint spécial car pas /api/admin mais /api)

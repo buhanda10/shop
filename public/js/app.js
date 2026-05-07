@@ -1,35 +1,49 @@
-// public/js/app.js
+// app.js
 
-// On expose navigateTo pour que les autres modules puissent l'utiliser
 window.navigateTo = navigateTo;
 window.getViewParams = getViewParams;
 
-// Cache pour ne pas re-télécharger les templates HTML
 const templateCache = {};
 
-// Liste des vues et leur fichier HTML associé
 const views = {
   login: 'modules/login/login.html',
   dashboard: 'modules/dashboard/dashboard.html',
   vendeurs: 'modules/vendeurs/vendeurs.html',
-  'vendeur-detail': 'modules/vendeur-detail/vendeur-detail.html'
+  'vendeur-detail': 'modules/vendeur-detail/vendeur-detail.html',
+  'vendeur-login': 'modules/vendeur-login/vendeur-login.html',
+  'vendeur-dashboard': 'modules/vendeur-dashboard/vendeur-dashboard.html',
+  'articles': 'modules/articles/articles.html',
+  'article-form': 'modules/article-form/article-form.html',
+  'entree-stock': 'modules/entree-stock/entree-stock.html',
+  'mouvements': 'modules/mouvements/mouvements.html'
 };
 
-// Éléments principaux
-const navbar = document.getElementById('navbar');
+const navbarAdmin = document.getElementById('navbar-admin');
+const navbarVendeur = document.getElementById('navbar-vendeur');
 const viewContainer = document.getElementById('view-container');
 
-// Paramètres passés lors de la navigation (ex: { id: 3 })
 let currentParams = {};
 
-// ----- Initialisation au chargement de la page -----
+// ----- Initialisation -----
 document.addEventListener('DOMContentLoaded', async () => {
   const token = localStorage.getItem('token');
 
   if (token) {
     try {
-      await apiFetch('/dashboard'); // test du token
-      navigateTo('dashboard');
+      // Vérifier le token et obtenir le rôle
+      const res = await fetch('/api/verify', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error('Token invalide');
+      const data = await res.json();
+      const role = data.user.role;
+      if (role === 'admin') {
+        navigateTo('dashboard');
+      } else if (role === 'vendeur') {
+        navigateTo('vendeur-dashboard');
+      } else {
+        navigateTo('login');
+      }
     } catch (err) {
       localStorage.removeItem('token');
       navigateTo('login');
@@ -38,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     navigateTo('login');
   }
 
-  // Écouteur global pour les boutons avec l'attribut data-view
+  // Écouteur global pour les boutons data-view
   document.addEventListener('click', (e) => {
     const viewBtn = e.target.closest('[data-view]');
     if (viewBtn) {
@@ -47,14 +61,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // Déconnexion
-  const btnLogout = document.getElementById('btn-logout');
-  if (btnLogout) {
-    btnLogout.addEventListener('click', () => {
-      localStorage.removeItem('token');
-      navigateTo('login');
-    });
-  }
+  // Déconnexions
+  document.getElementById('btn-logout-admin').addEventListener('click', () => {
+    localStorage.removeItem('token');
+    navigateTo('login');
+  });
+  document.getElementById('btn-logout-vendeur').addEventListener('click', () => {
+    localStorage.removeItem('token');
+    navigateTo('login');
+  });
 });
 
 // ----- Naviguer vers une vue -----
@@ -64,10 +79,8 @@ async function navigateTo(viewName, params = {}) {
     return;
   }
 
-  // Sauvegarde les paramètres de la vue pour les transmettre au module
   currentParams = params;
 
-  // Récupère le HTML du template (avec cache)
   let html = templateCache[viewName];
   if (!html) {
     try {
@@ -81,16 +94,28 @@ async function navigateTo(viewName, params = {}) {
     }
   }
 
-  // Injecte le HTML dans le conteneur
   viewContainer.innerHTML = html;
 
-  // Affichage de la barre de navigation
-  if (viewName === 'login') {
-    navbar.style.display = 'none';
+  // Gestion des navbars selon la vue
+  if (viewName === 'login' || viewName === 'vendeur-login') {
+    navbarAdmin.style.display = 'none';
+    navbarVendeur.style.display = 'none';
+  } else if (viewName === 'vendeur-dashboard') {
+    navbarAdmin.style.display = 'none';
+    navbarVendeur.style.display = 'flex';
+    // Mettre à jour le nom du vendeur dans la navbar
+    const token = localStorage.getItem('token');
+    if (token) {
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        document.getElementById('vendeur-nom-nav').textContent = payload.nom || 'Vendeur';
+      } catch(e) {}
+    }
   } else {
-    navbar.style.display = 'flex';
-    // Active le bouton de navigation correspondant
-    document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
+    // Toute autre vue est admin
+    navbarAdmin.style.display = 'flex';
+    navbarVendeur.style.display = 'none';
+    document.querySelectorAll('#navbar-admin .nav-btn[data-view]').forEach(btn => {
       btn.classList.remove('active-tab');
       if (btn.dataset.view === viewName) {
         btn.classList.add('active-tab');
@@ -98,13 +123,11 @@ async function navigateTo(viewName, params = {}) {
     });
   }
 
-  // Charge le script JavaScript du module
   loadModuleScript(viewName);
 }
 
-// ----- Charger dynamiquement le fichier JS d’un module -----
+// ----- Chargement du script JS d'un module -----
 function loadModuleScript(moduleName) {
-  // Supprime l'ancien script de module s'il existe
   const oldScript = document.querySelector('script[data-module]');
   if (oldScript) oldScript.remove();
 
@@ -114,8 +137,8 @@ function loadModuleScript(moduleName) {
   script.dataset.module = moduleName;
 
   script.onload = () => {
-    // Appelle la fonction d’initialisation du module (init_nomDuModule)
-    const initFunc = window[`init_${moduleName.replace(/-/g, '_')}`]; // attention aux tirets
+    const initFuncName = `init_${moduleName.replace(/-/g, '_')}`;
+    const initFunc = window[initFuncName];
     if (typeof initFunc === 'function') {
       initFunc();
     }
@@ -128,7 +151,6 @@ function loadModuleScript(moduleName) {
   document.body.appendChild(script);
 }
 
-// ----- Fonction pour récupérer les paramètres depuis un module -----
 function getViewParams() {
   return currentParams;
 }

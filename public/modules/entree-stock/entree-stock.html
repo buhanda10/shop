@@ -1,0 +1,17 @@
+<h3>📥 Entrée de stock</h3>
+<p>Article : <strong id="entree-article-nom"></strong> (Stock actuel : <span id="entree-stock-actuel"></span>)</p>
+<form id="entree-form">
+  <input type="hidden" id="entree-article-id">
+  <label>Quantité à ajouter *</label>
+  <input type="number" id="entree-quantite" min="1" required>
+  <label>Prix d'achat unitaire</label>
+  <input type="number" id="entree-prix-achat" step="0.01">
+  <label>Fournisseur</label>
+  <select id="entree-fournisseur">
+    <option value="">-</option>
+  </select>
+  <label>Commentaire</label>
+  <input type="text" id="entree-commentaire">
+  <button type="submit" class="btn-primary">Valider l'entrée</button>
+  <p id="entree-error" class="error"></p>
+</form>
